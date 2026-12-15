@@ -310,24 +310,39 @@ main {
 
 /* Article */
 
-.post-back {
+.article-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.article-bar-inner {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bar-back {
   display: inline-flex;
   width: 2rem;
   height: 2rem;
-  margin: 0 0 1rem;
+  margin-left: -0.5rem;
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: var(--tag-bg);
   color: var(--text-muted);
   transition:
     color 0.15s ease,
     background 0.15s ease;
 }
 
-.post-back:hover {
+.bar-back:hover {
   color: var(--text);
-  background: var(--border);
+  background: var(--tag-bg);
 }
 
 .back-icon {
@@ -369,20 +384,19 @@ main {
   border-bottom: 1px solid var(--border);
   font-family: var(--font-sans);
   font-size: 0.85rem;
+  opacity: 1;
+  transition: opacity 0.16s ease;
 }
 
 .toc-toggle {
-  display: flex;
-  width: 2rem;
-  height: 2rem;
-  margin-left: auto;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
+  padding: 0.35rem 0.6rem;
   border: 0;
-  border-radius: 999px;
-  background: var(--tag-bg);
+  border-radius: 6px;
+  background: transparent;
   color: var(--text-muted);
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.2;
   cursor: pointer;
   transition:
     color 0.15s ease,
@@ -391,22 +405,11 @@ main {
 
 .toc-toggle:hover {
   color: var(--text);
-  background: var(--border);
+  background: var(--tag-bg);
 }
 
-.toc-icon {
-  width: 1rem;
-  height: 1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.2s ease;
-}
-
-html[data-toc-collapsed="true"] .toc-icon {
-  transform: rotate(180deg);
+.toc-toggle[aria-expanded="true"] {
+  color: var(--text);
 }
 
 .toc-nav {
@@ -423,6 +426,11 @@ html[data-toc-collapsed="true"] .toc-icon {
 html[data-toc-collapsed="true"] .toc-nav {
   grid-template-rows: 0fr;
   margin-top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-toc-collapsed="true"] .toc-panel {
   opacity: 0;
   pointer-events: none;
 }
@@ -459,27 +467,20 @@ html[data-toc-collapsed="true"] .toc-nav {
 @media (max-width: 1199px) {
   .toc-panel {
     transition:
+      opacity 0.16s ease,
       padding 0.2s ease,
       margin 0.2s ease,
       border-color 0.2s ease;
   }
 
   html[data-toc-collapsed="true"] .toc-panel {
-    margin-bottom: 1rem;
+    margin: 0;
     padding: 0;
     border-color: transparent;
   }
 }
 
 @media (min-width: 1200px) {
-  .post-back {
-    position: fixed;
-    top: 4rem;
-    left: max(1.5rem, calc((100% - var(--content-width)) / 2 - 64px));
-    z-index: 40;
-    margin: 0;
-  }
-
   .toc-panel {
     position: fixed;
     top: 4rem;
