@@ -71,13 +71,7 @@ const isActive = (href: string) =>
 
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/" aria-label={`${SITE_TITLE} 首页`}>
-          <span class="brand-mark" aria-hidden="true">y</span>
-          <span class="brand-text">
-            <span class="brand-name">{SITE_TITLE}</span>
-            <span class="brand-domain">yajw.org</span>
-          </span>
-        </a>
+        <a class="brand" href="/" aria-label={`${SITE_TITLE} 首页`}>{SITE_TITLE}</a>
 
         <nav class="site-nav" aria-label="主导航">
           {
@@ -97,7 +91,7 @@ const isActive = (href: string) =>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>© {new Date().getFullYear()} {SITE_AUTHOR} · {SITE_TITLE}</p>
+        <p>© {new Date().getFullYear()} {SITE_AUTHOR}</p>
         <p class="footer-links">
           <a href="/rss.xml">RSS</a>
         </p>

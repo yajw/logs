@@ -33,8 +33,7 @@ const { tagName, posts } = Astro.props;
 
 <BaseLayout title={`标签：${tagName}`} description={`标签「${tagName}」下的全部文章`}>
   <header class="page-header">
-    <p class="eyebrow">Tag</p>
-    <h1>#{tagName}</h1>
+    <h1>{tagName}</h1>
     <p class="lede">共 {posts.length} 篇文章。</p>
   </header>
 

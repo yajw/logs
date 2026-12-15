@@ -3,8 +3,6 @@ import {
   formatDate,
   getPostHref,
   getReadingMinutes,
-  getTagHref,
-  slugifyTag,
   type BlogPost,
 } from '../lib/posts';
 
@@ -33,20 +31,6 @@ const { posts } = Astro.props;
           </h2>
 
           {post.data.description && <p>{post.data.description}</p>}
-
-          {
-            post.data.tags.length > 0 && (
-              <ul class="tag-list" aria-label="标签">
-                {post.data.tags.map((tag) => (
-                  <li>
-                    <a class="tag" href={getTagHref(slugifyTag(tag))}>
-                      {tag}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )
-          }
         </li>
       ))}
     </ol>

@@ -6,4 +6,12 @@ export default defineConfig({
   site: 'https://yajw.org',
   output: 'static',
   integrations: [sitemap()],
+  markdown: {
+    shikiConfig: {
+      themes: {
+        light: 'github-light',
+        dark: 'github-dark',
+      },
+    },
+  },
 });

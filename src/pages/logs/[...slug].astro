@@ -56,20 +56,6 @@ const readingMinutes = getReadingMinutes(post.body);
       <h1>{post.data.title}</h1>
 
       {post.data.description && <p class="post-description">{post.data.description}</p>}
-
-      {
-        post.data.tags.length > 0 && (
-          <ul class="tag-list" aria-label="标签">
-            {post.data.tags.map((tag) => (
-              <li>
-                <a class="tag" href={getTagHref(slugifyTag(tag))}>
-                  {tag}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
     </header>
 
     {
@@ -94,6 +80,19 @@ const readingMinutes = getReadingMinutes(post.body);
     </div>
 
     <footer class="post-footer">
+      {
+        post.data.tags.length > 0 && (
+          <ul class="tag-list" aria-label="标签">
+            {post.data.tags.map((tag) => (
+              <li>
+                <a class="tag" href={getTagHref(slugifyTag(tag))}>
+                  {tag}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
       <a class="back-link" href="/logs/">← 返回文章列表</a>
     </footer>
   </article>

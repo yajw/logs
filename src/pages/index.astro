@@ -10,16 +10,19 @@ const latestPosts = posts.slice(0, 6);
 
 <BaseLayout description={SITE_DESCRIPTION}>
   <section class="hero">
-    <p class="eyebrow">yajw.org / logs</p>
     <h1>记录、思考与写作。</h1>
     <p class="lede">{SITE_DESCRIPTION}。这里放一些关于技术、阅读和日常的记录。</p>
   </section>
 
-  <section aria-labelledby="latest-posts">
-    <div class="section-heading">
-      <h2 id="latest-posts">最近文章</h2>
-      <a class="section-link" href="/logs/">全部文章 →</a>
-    </div>
+  <section class="home-posts" aria-label="文章">
+    {
+      latestPosts.length > 0 && (
+        <div class="section-heading">
+          <h2>最近文章</h2>
+          <a class="section-link" href="/logs/">全部文章 →</a>
+        </div>
+      )
+    }
     <PostList posts={latestPosts} />
   </section>
 </BaseLayout>
