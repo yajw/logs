@@ -11,13 +11,14 @@
   --accent: #0f766e;
   --accent-strong: #0b5d57;
 
-  --content-width: 700px;
+  --content-width: 680px;
 
   --font-sans:
     -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --font-serif:
-    Charter, "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif;
+    "Source Serif 4", Charter, "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun,
+    Georgia, serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
@@ -135,10 +136,10 @@ main {
 
 .hero h1 {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(2rem, 6vw, 3.15rem);
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   line-height: 1.18;
   text-wrap: balance;
 }
@@ -203,14 +204,14 @@ main {
   gap: 0.4rem;
   color: var(--text-muted);
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 
 .post-item h2 {
   margin: 0.45rem 0 0.55rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.4rem, 3.5vw, 1.72rem);
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 3.5vw, 1.65rem);
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.32;
@@ -227,7 +228,7 @@ main {
 .post-item > p {
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.98rem;
+  font-size: 1rem;
   line-height: 1.7;
 }
 
@@ -280,7 +281,7 @@ main {
 
 .page-header h1 {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(2rem, 5vw, 2.7rem);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -314,8 +315,8 @@ main {
 
 .post-header h1 {
   margin: 0.7rem 0 0.75rem;
-  font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 5.5vw, 2.9rem);
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 5.5vw, 2.75rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.18;
@@ -326,8 +327,8 @@ main {
   margin: 0;
   color: var(--text-muted);
   font-family: var(--font-sans);
-  font-size: 1.05rem;
-  line-height: 1.65;
+  font-size: 1.375rem;
+  line-height: 1.5;
 }
 
 .toc {
@@ -408,8 +409,8 @@ main {
 .prose {
   overflow-wrap: break-word;
   font-family: var(--font-serif);
-  font-size: 1.125rem;
-  line-height: 1.85;
+  font-size: 1.3125rem;
+  line-height: 1.6;
 }
 
 .prose > :first-child {
@@ -421,13 +422,14 @@ main {
 }
 
 .prose p {
-  margin: 1.25em 0;
+  margin: 1.4em 0;
 }
 
 .prose h2,
 .prose h3,
 .prose h4 {
   scroll-margin-top: 1.5rem;
+  font-family: var(--font-sans);
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.35;
@@ -435,17 +437,17 @@ main {
 
 .prose h2 {
   margin: 2.2em 0 0.6em;
-  font-size: 1.55rem;
+  font-size: 1.75rem;
 }
 
 .prose h3 {
   margin: 1.8em 0 0.5em;
-  font-size: 1.3rem;
+  font-size: 1.4rem;
 }
 
 .prose h4 {
   margin: 1.5em 0 0.4em;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
 }
 
 .prose a {
@@ -586,7 +588,7 @@ main {
   border: 1px solid var(--border);
   border-radius: 8px;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   line-height: 1.65;
   tab-size: 2;
 }
@@ -612,7 +614,7 @@ main {
   overflow-x: auto;
   border-collapse: collapse;
   font-family: var(--font-sans);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
 }
 
 .prose th,
@@ -647,7 +649,7 @@ main {
 
 .not-found h1 {
   margin: 0 0 0.75rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(2rem, 6vw, 2.7rem);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -755,8 +757,12 @@ main {
   }
 
   .prose {
-    font-size: 1.06rem;
-    line-height: 1.85;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .post-description {
+    font-size: 1.15rem;
   }
 
   .post-header h1 {
