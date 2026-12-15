@@ -343,40 +343,37 @@ main {
 
 .toc-toggle {
   display: flex;
-  width: 100%;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
+  width: 2rem;
+  height: 2rem;
+  margin-left: auto;
+  align-items: center;
+  justify-content: center;
   padding: 0;
   border: 0;
+  border-radius: 999px;
   background: transparent;
   color: var(--text-soft);
-  font: inherit;
-  font-weight: 600;
-  text-align: left;
   cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
 }
 
 .toc-toggle:hover {
   color: var(--text);
+  background: var(--tag-bg);
 }
 
-.toc-action {
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  font-weight: 400;
+.toc-caret {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform 0.15s ease;
 }
 
-.toc-label-expand {
-  display: none;
-}
-
-html[data-toc-collapsed="true"] .toc-label-collapse {
-  display: none;
-}
-
-html[data-toc-collapsed="true"] .toc-label-expand {
-  display: inline;
+html[data-toc-collapsed="true"] .toc-caret {
+  transform: rotate(180deg);
 }
 
 html[data-toc-collapsed="true"] .toc-nav {

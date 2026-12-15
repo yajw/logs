@@ -66,14 +66,11 @@ const readingMinutes = getReadingMinutes(post.body);
             type="button"
             aria-expanded="true"
             aria-controls="article-toc"
+            aria-label="收起目录"
           >
-            <span class="toc-title" id="toc-label">目录</span>
-            <span class="toc-action">
-              <span class="toc-label-collapse">收起</span>
-              <span class="toc-label-expand">展开</span>
-            </span>
+            <span class="toc-caret" aria-hidden="true">^</span>
           </button>
-          <nav id="article-toc" class="toc-nav" aria-labelledby="toc-label">
+          <nav id="article-toc" class="toc-nav" aria-label="文章目录">
             <ol>
               {toc.map((heading) => (
                 <li class:list={[heading.depth === 3 && 'toc-depth-3']}>

@@ -141,6 +141,7 @@ const isActive = (href: string) =>
           }
 
           tocToggle.setAttribute('aria-expanded', String(!collapsed));
+          tocToggle.setAttribute('aria-label', collapsed ? '展开目录' : '收起目录');
         };
 
         setCollapsed(root.dataset.tocCollapsed === 'true');
