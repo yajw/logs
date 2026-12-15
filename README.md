@@ -4,7 +4,7 @@
 
 ## 写作
 
-文章放在 `posts/`，图片放在 `posts/images/`：
+文章放在 `posts/`，发布路径为 `/x/`；图片放在 `posts/images/`：
 
 ```yaml
 ---
