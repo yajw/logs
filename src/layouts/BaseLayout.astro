@@ -83,6 +83,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:43
               </svg>
             </a>
 
+            <a class="bar-brand" href="/">{SITE_TITLE}</a>
+
             {hasToc && (
               <button
                 class="toc-toggle"
@@ -213,6 +215,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:43
           },
           { passive: true },
         );
+      }
+    </script>
+
+    <script>
+      const articleBar = document.querySelector('.article-bar');
+
+      if (articleBar) {
+        const updateBar = () => {
+          articleBar.classList.toggle('is-scrolled', window.scrollY > 8);
+        };
+
+        updateBar();
+        window.addEventListener('scroll', updateBar, { passive: true });
       }
     </script>
   </body>
