@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import 'katex/dist/katex.min.css';
 import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 interface Props {
@@ -89,5 +90,30 @@ const isActive = (href: string) =>
         </nav>
       </div>
     </footer>
+
+    <script>
+      const mermaidBlocks = document.querySelectorAll('pre[data-language="mermaid"]');
+
+      if (mermaidBlocks.length > 0) {
+        import('mermaid').then(async ({ default: mermaid }) => {
+          const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+          mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: 'strict',
+            theme: isDark ? 'dark' : 'default',
+          });
+
+          for (const block of mermaidBlocks) {
+            const container = document.createElement('div');
+            container.className = 'mermaid';
+            container.textContent = block.textContent ?? '';
+            block.replaceWith(container);
+          }
+
+          await mermaid.run({ querySelector: '.mermaid' });
+        });
+      }
+    </script>
   </body>
 </html>
