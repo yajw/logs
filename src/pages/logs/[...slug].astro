@@ -38,6 +38,10 @@ const readingMinutes = getReadingMinutes(post.body);
   updatedTime={post.data.updated}
 >
   <article>
+    <a class="post-back" href="/logs/" aria-label="返回文章列表">
+      <span aria-hidden="true">←</span>
+    </a>
+
     <header class="post-header">
       <div class="post-meta">
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
@@ -87,9 +91,9 @@ const readingMinutes = getReadingMinutes(post.body);
       <Content />
     </div>
 
-    <footer class="post-footer">
-      {
-        post.data.tags.length > 0 && (
+    {
+      post.data.tags.length > 0 && (
+        <footer class="post-footer">
           <ul class="tag-list" aria-label="标签">
             {post.data.tags.map((tag) => (
               <li>
@@ -99,9 +103,8 @@ const readingMinutes = getReadingMinutes(post.body);
               </li>
             ))}
           </ul>
-        )
-      }
-      <a class="back-link" href="/logs/">← 返回文章列表</a>
-    </footer>
+        </footer>
+      )
+    }
   </article>
 </BaseLayout>

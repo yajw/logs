@@ -310,6 +310,28 @@ main {
 
 /* Article */
 
+.post-back {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  margin: 0 0 1rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--text-soft);
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  line-height: 1;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.post-back:hover {
+  color: var(--text);
+  background: var(--tag-bg);
+}
+
 .post-header {
   margin: 0 0 2rem;
 }
@@ -407,6 +429,14 @@ html[data-toc-collapsed="true"] .toc-nav {
 }
 
 @media (min-width: 1200px) {
+  .post-back {
+    position: fixed;
+    top: 4rem;
+    left: max(1.5rem, calc((100% - var(--content-width)) / 2 - 64px));
+    z-index: 40;
+    margin: 0;
+  }
+
   .toc-panel {
     position: fixed;
     top: 4rem;

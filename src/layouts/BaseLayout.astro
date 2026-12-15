@@ -24,16 +24,6 @@ const {
 
 const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:4321').href;
-const currentPath = Astro.url.pathname;
-
-const navItems = [
-  { label: '文章', href: '/logs/' },
-];
-
-const isActive = (href: string) =>
-  href === '/'
-    ? currentPath === '/'
-    : currentPath === href || currentPath.startsWith(href);
 ---
 
 <!doctype html>
@@ -90,13 +80,6 @@ const isActive = (href: string) =>
         </div>
 
         <nav class="footer-nav" aria-label="页脚导航">
-          {
-            navItems.map((item) => (
-              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
-                {item.label}
-              </a>
-            ))
-          }
           <a href="/rss.xml">RSS</a>
         </nav>
       </div>
