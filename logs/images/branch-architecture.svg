@@ -45,7 +45,7 @@
       Astro 站点与配置
     </text>
     <text x="66" y="331" fill="#42554e" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16">
-      posts/*.md
+      logs/*.md
     </text>
     <text x="66" y="356" fill="#42554e" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16">
       图片与附件

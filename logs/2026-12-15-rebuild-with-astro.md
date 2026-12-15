@@ -32,7 +32,7 @@ Astro 默认输出纯静态 HTML，适合博客这类内容站点；同时它自
 `master` 是唯一需要人工维护的分支。写文章时，把 Markdown 文件和它引用的图片一起提交，例如：
 
 ```text
-posts/
+logs/
   2026-12-15-rebuild-with-astro.md
   images/
     branch-architecture.svg
