@@ -112,8 +112,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:43
 
     <script>
       const tocToggle = document.querySelector('.toc-toggle');
+      const tocNav = document.getElementById('article-toc');
 
-      if (tocToggle) {
+      if (tocToggle && tocNav) {
         const root = document.documentElement;
 
         const setCollapsed = (collapsed) => {
@@ -125,6 +126,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:43
 
           tocToggle.setAttribute('aria-expanded', String(!collapsed));
           tocToggle.setAttribute('aria-label', collapsed ? '展开目录' : '收起目录');
+          tocNav.inert = collapsed;
         };
 
         setCollapsed(root.dataset.tocCollapsed === 'true');
@@ -137,6 +139,49 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:43
             localStorage.setItem('toc-collapsed', String(collapsed));
           } catch {}
         });
+      }
+
+      const tocLinks = tocNav ? [...tocNav.querySelectorAll('a')] : [];
+      const tocTargets = tocLinks.map((link) => {
+        const id = decodeURIComponent(link.hash.slice(1));
+        return document.getElementById(id);
+      });
+
+      if (tocLinks.length > 0) {
+        const updateActive = () => {
+          let activeIndex = 0;
+
+          tocTargets.forEach((target, index) => {
+            if (target && target.getBoundingClientRect().top <= 160) {
+              activeIndex = index;
+            }
+          });
+
+          tocLinks.forEach((link, index) => {
+            if (index === activeIndex) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        };
+
+        updateActive();
+        window.addEventListener('load', updateActive);
+
+        let frame = 0;
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (frame) return;
+
+            frame = window.requestAnimationFrame(() => {
+              frame = 0;
+              updateActive();
+            });
+          },
+          { passive: true },
+        );
       }
     </script>
   </body>

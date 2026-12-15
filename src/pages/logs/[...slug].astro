@@ -72,7 +72,9 @@ const readingMinutes = getReadingMinutes(post.body);
             aria-controls="article-toc"
             aria-label="收起目录"
           >
-            <span class="toc-caret" aria-hidden="true">^</span>
+            <svg class="toc-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M6 3.5 10.5 8 6 12.5" />
+            </svg>
           </button>
           <nav id="article-toc" class="toc-nav" aria-label="文章目录">
             <ol>

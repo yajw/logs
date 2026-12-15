@@ -373,8 +373,8 @@ main {
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: transparent;
-  color: var(--text-soft);
+  background: var(--tag-bg);
+  color: var(--text-muted);
   cursor: pointer;
   transition:
     color 0.15s ease,
@@ -383,32 +383,47 @@ main {
 
 .toc-toggle:hover {
   color: var(--text);
-  background: var(--tag-bg);
+  background: var(--border);
 }
 
-.toc-caret {
-  display: inline-block;
-  font-family: var(--font-sans);
-  font-size: 1.1rem;
-  line-height: 1;
-  transition: transform 0.15s ease;
+.toc-icon {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
 }
 
-html[data-toc-collapsed="true"] .toc-caret {
+html[data-toc-collapsed="true"] .toc-icon {
   transform: rotate(180deg);
 }
 
-html[data-toc-collapsed="true"] .toc-nav {
-  display: none;
+.toc-nav {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin-top: 0.75rem;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.2s ease,
+    margin-top 0.2s ease,
+    opacity 0.16s ease;
 }
 
-.toc-nav {
-  margin-top: 0.75rem;
+html[data-toc-collapsed="true"] .toc-nav {
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .toc-nav ol {
   margin: 0;
   padding-left: 0;
+  min-height: 0;
+  overflow: hidden;
   list-style: none;
 }
 
@@ -424,8 +439,28 @@ html[data-toc-collapsed="true"] .toc-nav {
   color: var(--text);
 }
 
+.toc-nav a[aria-current="location"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
 .toc-nav .toc-depth-3 {
   padding-left: 0.85rem;
+}
+
+@media (max-width: 1199px) {
+  .toc-panel {
+    transition:
+      padding 0.2s ease,
+      margin 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  html[data-toc-collapsed="true"] .toc-panel {
+    margin-bottom: 1rem;
+    padding: 0;
+    border-color: transparent;
+  }
 }
 
 @media (min-width: 1200px) {
