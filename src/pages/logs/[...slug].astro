@@ -60,9 +60,20 @@ const readingMinutes = getReadingMinutes(post.body);
 
     {
       toc.length >= 2 && (
-        <details class="toc">
-          <summary>目录</summary>
-          <nav aria-label="文章目录">
+        <aside class="toc-panel" aria-label="文章目录">
+          <button
+            class="toc-toggle"
+            type="button"
+            aria-expanded="true"
+            aria-controls="article-toc"
+          >
+            <span class="toc-title" id="toc-label">目录</span>
+            <span class="toc-action">
+              <span class="toc-label-collapse">收起</span>
+              <span class="toc-label-expand">展开</span>
+            </span>
+          </button>
+          <nav id="article-toc" class="toc-nav" aria-labelledby="toc-label">
             <ol>
               {toc.map((heading) => (
                 <li class:list={[heading.depth === 3 && 'toc-depth-3']}>
@@ -71,7 +82,7 @@ const readingMinutes = getReadingMinutes(post.body);
               ))}
             </ol>
           </nav>
-        </details>
+        </aside>
       )
     }
 

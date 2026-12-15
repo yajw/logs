@@ -65,6 +65,14 @@ const isActive = (href: string) =>
         <meta property="article:modified_time" content={updatedTime.toISOString()} />
       )
     }
+
+    <script is:inline>
+      try {
+        if (localStorage.getItem('toc-collapsed') === 'true') {
+          document.documentElement.dataset.tocCollapsed = 'true';
+        }
+      } catch {}
+    </script>
   </head>
 
   <body>
@@ -115,6 +123,35 @@ const isActive = (href: string) =>
           }
 
           await mermaid.run({ querySelector: '.mermaid' });
+        });
+      }
+    </script>
+
+    <script>
+      const tocToggle = document.querySelector('.toc-toggle');
+
+      if (tocToggle) {
+        const root = document.documentElement;
+
+        const setCollapsed = (collapsed) => {
+          if (collapsed) {
+            root.dataset.tocCollapsed = 'true';
+          } else {
+            delete root.dataset.tocCollapsed;
+          }
+
+          tocToggle.setAttribute('aria-expanded', String(!collapsed));
+        };
+
+        setCollapsed(root.dataset.tocCollapsed === 'true');
+
+        tocToggle.addEventListener('click', () => {
+          const collapsed = root.dataset.tocCollapsed !== 'true';
+          setCollapsed(collapsed);
+
+          try {
+            localStorage.setItem('toc-collapsed', String(collapsed));
+          } catch {}
         });
       }
     </script>
