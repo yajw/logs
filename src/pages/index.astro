@@ -1,0 +1,25 @@
+---
+import PostList from '../components/PostList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_DESCRIPTION } from '../consts';
+import { getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+const latestPosts = posts.slice(0, 6);
+---
+
+<BaseLayout description={SITE_DESCRIPTION}>
+  <section class="hero">
+    <p class="eyebrow">yajw.org / logs</p>
+    <h1>记录、思考与写作。</h1>
+    <p class="lede">{SITE_DESCRIPTION}。这里放一些关于技术、阅读和日常的记录。</p>
+  </section>
+
+  <section aria-labelledby="latest-posts">
+    <div class="section-heading">
+      <h2 id="latest-posts">最近文章</h2>
+      <a class="section-link" href="/posts/">全部文章 →</a>
+    </div>
+    <PostList posts={latestPosts} />
+  </section>
+</BaseLayout>

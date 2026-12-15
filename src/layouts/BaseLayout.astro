@@ -1,0 +1,110 @@
+---
+import '../styles/global.css';
+import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../consts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+  updatedTime?: Date;
+}
+
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  type = 'website',
+  publishedTime,
+  updatedTime,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE_URL).href;
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { label: '首页', href: '/' },
+  { label: '文章', href: '/posts/' },
+  { label: '标签', href: '/tags/' },
+  { label: '关于', href: '/about/' },
+];
+
+const isActive = (href: string) =>
+  href === '/'
+    ? currentPath === '/'
+    : currentPath === href || currentPath.startsWith(href);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_AUTHOR} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    {
+      publishedTime && (
+        <meta property="article:published_time" content={publishedTime.toISOString()} />
+      )
+    }
+    {
+      updatedTime && (
+        <meta property="article:modified_time" content={updatedTime.toISOString()} />
+      )
+    }
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">跳到正文</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label={`${SITE_TITLE} 首页`}>
+          <span class="brand-mark" aria-hidden="true">y</span>
+          <span class="brand-text">
+            <span class="brand-name">{SITE_TITLE}</span>
+            <span class="brand-domain">yajw.org</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="主导航">
+          {
+            navItems.map((item) => (
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© {new Date().getFullYear()} {SITE_AUTHOR} · {SITE_TITLE}</p>
+        <p class="footer-links">
+          <a href="/rss.xml">RSS</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/yajw" target="_blank" rel="noreferrer">GitHub</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

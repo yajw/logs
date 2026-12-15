@@ -1,0 +1,100 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  formatDate,
+  getPostSlug,
+  getPublishedPosts,
+  getReadingMinutes,
+  getTagHref,
+  slugifyTag,
+  type BlogPost,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+
+  return posts.map((post) => ({
+    params: { slug: getPostSlug(post) },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const readingMinutes = getReadingMinutes(post.body);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  publishedTime={post.data.date}
+  updatedTime={post.data.updated}
+>
+  <article>
+    <header class="post-header">
+      <div class="post-meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{readingMinutes} 分钟阅读</span>
+        {
+          post.data.updated && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>更新于 {formatDate(post.data.updated)}</span>
+            </>
+          )
+        }
+      </div>
+
+      <h1>{post.data.title}</h1>
+
+      {post.data.description && <p class="post-description">{post.data.description}</p>}
+
+      {
+        post.data.tags.length > 0 && (
+          <ul class="tag-list" aria-label="标签">
+            {post.data.tags.map((tag) => (
+              <li>
+                <a class="tag" href={getTagHref(slugifyTag(tag))}>
+                  {tag}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    {
+      toc.length >= 2 && (
+        <details class="toc">
+          <summary>目录</summary>
+          <nav aria-label="文章目录">
+            <ol>
+              {toc.map((heading) => (
+                <li class:list={[heading.depth === 3 && 'toc-depth-3']}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </details>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="post-footer">
+      <a class="back-link" href="/posts/">← 返回文章列表</a>
+    </footer>
+  </article>
+</BaseLayout>
