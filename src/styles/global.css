@@ -93,7 +93,7 @@ summary:focus-visible {
 
 main {
   min-height: 70vh;
-  padding: 3rem 0 4.5rem;
+  padding: 2.5rem 0 4.5rem;
 }
 
 .skip-link {
@@ -114,28 +114,10 @@ main {
   transform: translateY(0);
 }
 
-/* Header */
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
-}
-
-.header-inner {
-  display: flex;
-  min-height: 4rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
 .brand {
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -143,28 +125,6 @@ main {
 
 .brand:hover {
   color: var(--text-muted);
-}
-
-.site-nav {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.site-nav a {
-  color: var(--text-muted);
-  font-size: 0.86rem;
-  white-space: nowrap;
-  transition: color 0.15s ease;
-}
-
-.site-nav a:hover {
-  color: var(--text);
-}
-
-.site-nav a[aria-current="page"] {
-  color: var(--text);
-  font-weight: 600;
 }
 
 /* Home */
@@ -467,7 +427,7 @@ main {
 .prose h2,
 .prose h3,
 .prose h4 {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.35;
@@ -653,23 +613,47 @@ main {
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  gap: 1.25rem;
 }
 
-.footer-inner p {
-  margin: 0;
-}
-
-.footer-links {
+.footer-meta {
   display: flex;
-  gap: 0.45rem;
-  align-items: center;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
-.footer-links a:hover {
+.footer-meta .brand {
   color: var(--text);
+}
+
+.footer-meta p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.footer-nav a {
+  color: var(--text-muted);
+  transition: color 0.15s ease;
+}
+
+.footer-nav a:hover {
+  color: var(--text);
+}
+
+.footer-nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
 }
 
 @media (max-width: 640px) {
@@ -678,23 +662,7 @@ main {
   }
 
   main {
-    padding: 2rem 0 3.5rem;
-  }
-
-  .header-inner {
-    min-height: 3.5rem;
-  }
-
-  .brand {
-    font-size: 0.95rem;
-  }
-
-  .site-nav {
-    gap: 0.8rem;
-  }
-
-  .site-nav a {
-    font-size: 0.8rem;
+    padding: 1.75rem 0 3.5rem;
   }
 
   .hero {
