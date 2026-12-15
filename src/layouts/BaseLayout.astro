@@ -12,8 +12,6 @@ interface Props {
   type?: 'website' | 'article';
   publishedTime?: Date;
   updatedTime?: Date;
-  articleBar?: boolean;
-  hasToc?: boolean;
 }
 
 const {
@@ -22,8 +20,6 @@ const {
   type = 'website',
   publishedTime,
   updatedTime,
-  articleBar = false,
-  hasToc = false,
 } = Astro.props;
 
 const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
@@ -71,35 +67,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:43
 
   <body>
     <a class="skip-link" href="#main-content">跳到正文</a>
-
-    {
-      articleBar && (
-        <header class="article-bar">
-          <div class="container article-bar-inner">
-            <a class="bar-back" href="/logs/" aria-label="返回文章列表">
-              <svg class="back-icon" viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M12.5 8H3.5" />
-                <path d="M7 3.5 3.5 8 7 12.5" />
-              </svg>
-            </a>
-
-            <a class="bar-brand" href="/">{SITE_TITLE}</a>
-
-            {hasToc && (
-              <button
-                class="toc-toggle"
-                type="button"
-                aria-expanded="true"
-                aria-controls="article-toc"
-                aria-label="收起目录"
-              >
-                目录
-              </button>
-            )}
-          </div>
-        </header>
-      )
-    }
 
     <main id="main-content" class="container">
       <slot />
@@ -218,17 +185,5 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:43
       }
     </script>
 
-    <script>
-      const articleBar = document.querySelector('.article-bar');
-
-      if (articleBar) {
-        const updateBar = () => {
-          articleBar.classList.toggle('is-scrolled', window.scrollY > 8);
-        };
-
-        updateBar();
-        window.addEventListener('scroll', updateBar, { passive: true });
-      }
-    </script>
   </body>
 </html>
