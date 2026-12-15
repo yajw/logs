@@ -43,7 +43,6 @@ const isActive = (href: string) =>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE_AUTHOR} />
-    <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
@@ -101,8 +100,6 @@ const isActive = (href: string) =>
         <p>© {new Date().getFullYear()} {SITE_AUTHOR} · {SITE_TITLE}</p>
         <p class="footer-links">
           <a href="/rss.xml">RSS</a>
-          <span aria-hidden="true">·</span>
-          <a href="https://github.com/yajw" target="_blank" rel="noreferrer">GitHub</a>
         </p>
       </div>
     </footer>
