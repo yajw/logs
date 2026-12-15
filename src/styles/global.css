@@ -374,7 +374,7 @@ main {
   display: flex;
   width: 100%;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 1rem;
   padding: 0.15rem 0;
   border: 0;
@@ -386,11 +386,14 @@ main {
   line-height: 1.2;
   text-align: left;
   cursor: pointer;
-  transition: color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
 }
 
 .toc-toggle:hover {
   color: var(--text);
+  background: var(--tag-bg);
 }
 
 .toc-icon {
@@ -455,6 +458,19 @@ html[data-toc-collapsed="true"] .toc-nav {
 
 .toc-nav .toc-depth-3 {
   padding-left: 0.85rem;
+}
+
+@media (max-width: 1199px) {
+  .toc-panel {
+    transition:
+      padding 0.2s ease,
+      margin 0.2s ease;
+  }
+
+  html[data-toc-collapsed="true"] .toc-panel {
+    margin-bottom: 1rem;
+    padding: 0.35rem 0;
+  }
 }
 
 @media (min-width: 1200px) {
