@@ -7,15 +7,6 @@ dist/
 # dependencies
 node_modules/
 
-# local npm / tooling caches
-.npm-cache/
-.npm-logs/
-.cache/
-.astro-min-test/
-.screenshots/
-.chrome-profile*/
-.chrome-cdp/
-
 # environment variables
 .env
 .env.production

@@ -115,6 +115,13 @@ CNAME www   yajw.github.io
 
 自定义域名 `yajw.org` 由仓库的 Pages 设置和 `public/CNAME` 共同指定。一个域名只能指向一个 GitHub Pages 站点，因此启用本仓库的 Pages 前，需要先从旧仓库释放 `yajw.org`。
 
+### 当前迁移状态
+
+- 本仓库的 GitHub Pages 发布源已设为 `pages` 分支根目录，自定义域名为 `yajw.org`，并已启用 HTTPS。
+- 旧站点仓库 `yajw/writing-site` 的 `Deploy Hugo from private writing repo` 工作流已手动禁用，其 Pages 自定义域名和 `gh-pages` 分支中的 `CNAME` 文件已移除。
+- `yajw.org` 的 DNS 仍指向 GitHub Pages，没有修改。
+- 如需回滚，可在旧仓库重新启用部署工作流并恢复自定义域名，同时移除本仓库的 Pages 自定义域名。
+
 ## 设计说明
 
 - 文章内容集合使用 `glob` loader，直接从仓库根目录的 `posts/` 读取 Markdown。Markdown 与图片都在 `master`，不需要额外的私有内容仓库。
