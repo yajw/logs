@@ -38,15 +38,14 @@ const readingMinutes = getReadingMinutes(post.body);
   updatedTime={post.data.updated}
 >
   <article>
-    <a class="post-back" href="/logs/" aria-label="返回文章列表">
-      <svg class="back-icon" viewBox="0 0 16 16" aria-hidden="true">
-        <path d="M12.5 8H3.5" />
-        <path d="M7 3.5 3.5 8 7 12.5" />
-      </svg>
-    </a>
-
     <header class="post-header">
       <div class="post-meta">
+        <a class="meta-back" href="/logs/" aria-label="返回文章列表">
+          <svg class="back-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M12.5 8H3.5" />
+            <path d="M7 3.5 3.5 8 7 12.5" />
+          </svg>
+        </a>
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
         <span aria-hidden="true">·</span>
         <span>{readingMinutes} 分钟阅读</span>
@@ -69,14 +68,13 @@ const readingMinutes = getReadingMinutes(post.body);
       toc.length >= 2 && (
         <aside class="toc-panel" aria-label="文章目录">
           <button
-            class="toc-toggle"
+            class="toc-pin"
             type="button"
-            aria-expanded="true"
-            aria-controls="article-toc"
-            aria-label="收起目录"
+            aria-pressed="false"
+            aria-label="固定目录"
           >
-            <svg class="toc-icon" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3.5 6 8 10.5 12.5 6" />
+            <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z" />
             </svg>
           </button>
           <nav id="article-toc" class="toc-nav" aria-label="文章目录">

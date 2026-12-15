@@ -58,8 +58,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:43
 
     <script is:inline>
       try {
-        if (localStorage.getItem('toc-collapsed') === 'true') {
-          document.documentElement.dataset.tocCollapsed = 'true';
+        if (localStorage.getItem('toc-pinned') === 'true') {
+          document.documentElement.dataset.tocPinned = 'true';
         }
       } catch {}
     </script>
@@ -111,35 +111,34 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:43
     </script>
 
     <script>
-      const tocToggle = document.querySelector('.toc-toggle');
-      const tocNav = document.getElementById('article-toc');
+      const root = document.documentElement;
+      const tocPin = document.querySelector('.toc-pin');
 
-      if (tocToggle && tocNav) {
-        const root = document.documentElement;
-
-        const setCollapsed = (collapsed) => {
-          if (collapsed) {
-            root.dataset.tocCollapsed = 'true';
+      if (tocPin) {
+        const setPinned = (pinned) => {
+          if (pinned) {
+            root.dataset.tocPinned = 'true';
           } else {
-            delete root.dataset.tocCollapsed;
+            delete root.dataset.tocPinned;
           }
 
-          tocToggle.setAttribute('aria-expanded', String(!collapsed));
-          tocToggle.setAttribute('aria-label', collapsed ? '展开目录' : '收起目录');
-          tocNav.inert = collapsed;
+          tocPin.setAttribute('aria-pressed', String(pinned));
+          tocPin.setAttribute('aria-label', pinned ? '取消固定目录' : '固定目录');
         };
 
-        setCollapsed(root.dataset.tocCollapsed === 'true');
+        setPinned(root.dataset.tocPinned === 'true');
 
-        tocToggle.addEventListener('click', () => {
-          const collapsed = root.dataset.tocCollapsed !== 'true';
-          setCollapsed(collapsed);
+        tocPin.addEventListener('click', () => {
+          const pinned = root.dataset.tocPinned !== 'true';
+          setPinned(pinned);
 
           try {
-            localStorage.setItem('toc-collapsed', String(collapsed));
+            localStorage.setItem('toc-pinned', String(pinned));
           } catch {}
         });
       }
+
+      const tocNav = document.getElementById('article-toc');
 
       const tocLinks = tocNav ? [...tocNav.querySelectorAll('a')] : [];
       const tocTargets = tocLinks.map((link) => {
