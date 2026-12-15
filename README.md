@@ -1,6 +1,6 @@
-# yajw.org
+# Logs
 
-个人写作空间，使用 Astro 构建，发布在 GitHub Pages。
+个人写作空间。
 
 ## 写作
 
@@ -28,7 +28,3 @@ Markdown 中用相对路径引用图片：
 npm install
 npm run dev
 ```
-
-推送到 `master` 后会自动构建，并更新 `pages` 分支，发布到 https://yajw.org/。
-
-> `pages` 分支由 GitHub Actions 生成，不要手动修改。
