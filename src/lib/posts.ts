@@ -23,7 +23,7 @@ export function getPostHref(post: BlogPost): string {
     .map((segment) => encodeURIComponent(segment))
     .join('/');
 
-  return `/x/${path}/`;
+  return `/logs/${path}/`;
 }
 
 export function formatDate(date: Date): string {
