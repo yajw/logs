@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>代码高亮测试 · My Writing Space</title><meta name="description" content="检查 TypeScript、Python 和 Bash 代码块，以及表格、列表和脚注等 Markdown 元素。"><meta name="author" content="yajw"><link rel="canonical" href="https://yajw.org/logs/2026-12-13-code-test/"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4"><link rel="alternate" type="application/rss+xml" title="My Writing Space" href="/rss.xml"><link rel="sitemap" type="application/xml" href="/sitemap-index.xml"><meta property="og:site_name" content="My Writing Space"><meta property="og:title" content="代码高亮测试 · My Writing Space"><meta property="og:description" content="检查 TypeScript、Python 和 Bash 代码块，以及表格、列表和脚注等 Markdown 元素。"><meta property="og:type" content="article"><meta property="og:url" content="https://yajw.org/logs/2026-12-13-code-test/"><meta name="twitter:card" content="summary"><meta property="article:published_time" content="2026-12-13T00:00:00.000Z"><script>
+      try {
+        if (localStorage.getItem('toc-pinned') === 'true') {
+          document.documentElement.dataset.tocPinned = 'true';
+        }
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.RrcIb1gP.css"></head><body><a class="skip-link" href="#main-content">跳到正文</a><main id="main-content" class="container"><article><header class="post-header"><div class="post-meta"><a class="meta-back" href="/logs/" aria-label="返回文章列表"><svg class="back-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 8H3.5"></path><path d="M7 3.5 3.5 8 7 12.5"></path></svg></a><time datetime="2026-12-13T00:00:00.000Z">2026年12月13日</time><span aria-hidden="true">·</span><span>1 分钟阅读</span></div><h1>代码高亮测试</h1><p class="post-description">检查 TypeScript、Python 和 Bash 代码块，以及表格、列表和脚注等 Markdown 元素。</p></header><aside class="toc-panel" aria-label="文章目录"><button class="toc-pin" type="button" aria-pressed="false" aria-label="固定目录"><svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"></path></svg></button><nav id="article-toc" class="toc-nav" aria-label="文章目录"><ol><li><a href="#typescript">TypeScript</a></li><li><a href="#python">Python</a></li><li><a href="#bash">Bash</a></li><li><a href="#表格">表格</a></li><li><a href="#列表与脚注">列表与脚注</a></li><li><a href="#footnote-label">Footnotes</a></li></ol></nav></aside><div class="prose"><p>这篇文章主要用来检查代码块和常见的 Markdown 元素。内容本身没有实际用途。</p>
+<h2 id="typescript">TypeScript</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">type</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Post</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  title</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  date</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Date</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  tags</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[];</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">};</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#D73A49;--shiki-dark:#F97583"> function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> latest</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">posts</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Post</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[])</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Post</span><span style="color:#D73A49;--shiki-dark:#F97583"> |</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="color:#D73A49;--shiki-dark:#F97583">...</span><span style="color:#24292E;--shiki-dark:#E1E4E8">posts].</span><span style="color:#6F42C1;--shiki-dark:#B392F0">sort</span><span style="color:#24292E;--shiki-dark:#E1E4E8">((</span><span style="color:#E36209;--shiki-dark:#FFAB70">a</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">b</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> b.date.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">getTime</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> a.date.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">getTime</span><span style="color:#24292E;--shiki-dark:#E1E4E8">())[</span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">];</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<h2 id="python">Python</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> collections </span><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Counter</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">words </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"read"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"write"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"read"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"think"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"write"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"read"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">counts </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Counter(words)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> word, count </span><span style="color:#D73A49;--shiki-dark:#F97583">in</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> counts.most_common():</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">    print</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#D73A49;--shiki-dark:#F97583">f</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"</span><span style="color:#005CC5;--shiki-dark:#79B8FF">{</span><span style="color:#24292E;--shiki-dark:#E1E4E8">word</span><span style="color:#005CC5;--shiki-dark:#79B8FF">}</span><span style="color:#032F62;--shiki-dark:#9ECBFF">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">{</span><span style="color:#24292E;--shiki-dark:#E1E4E8">count</span><span style="color:#005CC5;--shiki-dark:#79B8FF">}</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span></code></pre>
+<h2 id="bash">Bash</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> file </span><span style="color:#D73A49;--shiki-dark:#F97583">in</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> logs/*.md</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#D73A49;--shiki-dark:#F97583">do</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  lines</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">$(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">wc</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -l</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x3C;</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "</span><span style="color:#24292E;--shiki-dark:#E1E4E8">$file</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  printf</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> '%5d  %s\n'</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "</span><span style="color:#24292E;--shiki-dark:#E1E4E8">$lines</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "</span><span style="color:#24292E;--shiki-dark:#E1E4E8">$file</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">done</span></span></code></pre>
+<h2 id="表格">表格</h2>
+<table>
+<thead>
+<tr>
+<th>语言</th>
+<th>用途</th>
+<th>高亮</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TypeScript</td>
+<td>页面和组件</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>数据处理</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>Bash</td>
+<td>日常脚本</td>
+<td>支持</td>
+</tr>
+</tbody>
+</table>
+<h2 id="列表与脚注">列表与脚注</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> TypeScript</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Python</li>
+<li class="task-list-item"><input type="checkbox" disabled> 暂时还没写的语言</li>
+</ul>
+<p>也可以在正文里使用行内代码，比如 <code>npm run build</code>。这里有一个脚注测试。<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup></p>
+<section data-footnotes="" class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2>
+<ol>
+<li id="user-content-fn-1">
+<p>脚注会显示在文章末尾，用来验证 GFM 扩展是否生效。 <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
+</section></div><footer class="post-footer"><ul class="tag-list" aria-label="标签"><li><a class="tag" href="/tags/%E6%B5%8B%E8%AF%95/">测试</a></li><li><a class="tag" href="/tags/%E4%BB%A3%E7%A0%81/">代码</a></li></ul></footer></article></main><footer class="site-footer"><div class="container footer-inner"><div class="footer-meta"><a class="brand" href="/" aria-label="My Writing Space 首页">My Writing Space</a><p>© 2026 yajw</p></div><nav class="footer-nav" aria-label="页脚导航"><a href="/rss.xml">RSS</a></nav></div></footer><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.BPJqRX3Q.js"></script><script type="module">var e=document.documentElement,t=document.querySelector(`.toc-pin`);if(t){let n=n=>{n?e.dataset.tocPinned=`true`:delete e.dataset.tocPinned,t.setAttribute(`aria-pressed`,String(n)),t.setAttribute(`aria-label`,n?`取消固定目录`:`固定目录`)};n(e.dataset.tocPinned===`true`),t.addEventListener(`click`,()=>{let t=e.dataset.tocPinned!==`true`;n(t);try{localStorage.setItem(`toc-pinned`,String(t))}catch{}})}var n=document.getElementById(`article-toc`),r=n?[...n.querySelectorAll(`a`)]:[],i=r.map(e=>{let t=decodeURIComponent(e.hash.slice(1));return document.getElementById(t)});if(r.length>0){let e=()=>{let e=0;i.forEach((t,n)=>{t&&t.getBoundingClientRect().top<=160&&(e=n)}),r.forEach((t,n)=>{n===e?t.setAttribute(`aria-current`,`location`):t.removeAttribute(`aria-current`)})};e(),window.addEventListener(`load`,e);let t=0;window.addEventListener(`scroll`,()=>{t||=window.requestAnimationFrame(()=>{t=0,e()})},{passive:!0})}</script></body></html>
