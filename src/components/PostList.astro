@@ -24,6 +24,7 @@ const { posts } = Astro.props;
             <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
             <span aria-hidden="true">·</span>
             <span>{getReadingMinutes(post.body)} 分钟阅读</span>
+            {import.meta.env.DEV && post.data.draft && <span class="draft-badge">草稿</span>}
           </div>
 
           <h2>

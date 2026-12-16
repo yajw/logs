@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>写作 · 本机</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
+    <link rel="stylesheet" href="/__write/writer.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="site-link" href="/">← 站点</a>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <span class="brand">写作</span>
+          <span class="local-badge">仅本机</span>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="status" id="status" data-state="idle" aria-live="polite">就绪</span>
+          <button class="btn" id="save-button" type="button">保存</button>
+          <button
+            class="btn btn-primary"
+            id="preview-button"
+            type="button"
+            aria-pressed="false"
+          >
+            预览
+          </button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar" aria-label="文章列表">
+          <button class="new-post" id="new-post" type="button">＋ 新建文章</button>
+          <nav class="post-list" id="post-list" aria-label="文章"></nav>
+          <p class="sidebar-note">只写入本地文件；发布仍需 commit / push。</p>
+        </aside>
+
+        <main class="workspace">
+          <section class="editor-view" id="editor-view">
+            <div class="editor-page">
+              <div class="meta-fields">
+                <label class="field field-title">
+                  <span class="field-label">标题</span>
+                  <input id="title" type="text" placeholder="文章标题" autocomplete="off" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label">摘要</span>
+                  <textarea id="description" rows="2" placeholder="可选摘要"></textarea>
+                </label>
+
+                <div class="field-row">
+                  <label class="field field-date">
+                    <span class="field-label">日期</span>
+                    <input id="date" type="date" />
+                  </label>
+
+                  <label class="field field-tags">
+                    <span class="field-label">标签</span>
+                    <input
+                      id="tags"
+                      type="text"
+                      placeholder="用逗号分隔"
+                      autocomplete="off"
+                    />
+                  </label>
+
+                  <label class="check-field">
+                    <input id="draft" type="checkbox" />
+                    <span>草稿</span>
+                  </label>
+                </div>
+
+                <p class="path-hint" id="path-hint"></p>
+              </div>
+
+              <label class="field field-body">
+                <span class="field-label">正文</span>
+                <textarea
+                  id="body"
+                  class="body-input"
+                  spellcheck="false"
+                  placeholder="开始写作…（可直接粘贴图片）"
+                ></textarea>
+              </label>
+            </div>
+          </section>
+
+          <section class="preview-view" id="preview-view" hidden>
+            <iframe id="preview-frame" title="文章预览"></iframe>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/__write/writer.js"></script>
+  </body>
+</html>

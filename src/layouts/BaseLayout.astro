@@ -80,6 +80,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:43
         </div>
 
         <nav class="footer-nav" aria-label="页脚导航">
+          {import.meta.env.DEV && <a href="/write">写作</a>}
           <a href="/rss.xml">RSS</a>
         </nav>
       </div>
